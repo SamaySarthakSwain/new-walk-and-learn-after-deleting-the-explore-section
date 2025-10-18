@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Loader2, User, Landmark } from "lucide-react";
+import { Loader2, User, Landmark, Volume2, Square } from "lucide-react";
 
 import { monuments, type Monument } from "@/lib/monuments";
 import placeholderImagesData from "@/lib/placeholder-images.json";
@@ -12,11 +12,13 @@ import MonumentsMap from "@/components/monuments-map";
 import MonumentCard from "@/components/monument-card";
 import RouteFinder from "@/components/route-finder";
 import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import { Button } from "@/components/ui/button";
 
 type User = {
   name: string;
@@ -171,6 +173,49 @@ export default function Home() {
           </div>
         </header>
 
+        <div className="border-b bg-background/50 p-4">
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent>
+              {monuments.map((monument) => {
+                const placeholder = placeholderImages.find(
+                  (p) => p.id === monument.imageId
+                );
+                return (
+                  <CarouselItem key={monument.id} className="md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
+                    <div className="p-1">
+                      <MonumentCard
+                        monument={monument}
+                        imageUrl={placeholder?.imageUrl || ""}
+                        imageHint={placeholder?.imageHint || ""}
+                        isHighlighted={selectedMonumentId === monument.id}
+                        onSelect={() =>
+                          setSelectedMonumentId(
+                            selectedMonumentId === monument.id
+                              ? null
+                              : monument.id
+                          )
+                        }
+                        isSpeaking={
+                          isSpeaking && speakingMonumentId === monument.id
+                        }
+                        onNarrate={() => handleNarrate(monument)}
+                      />
+                    </div>
+                  </CarouselItem>
+                );
+              })}
+            </CarouselContent>
+            <CarouselPrevious className="hidden md:flex" />
+            <CarouselNext className="hidden md:flex" />
+          </Carousel>
+        </div>
+
         <main className="flex-1 overflow-hidden">
           <div className="grid h-full md:grid-cols-12">
             <div className="flex h-full flex-col overflow-y-auto md:col-span-5 lg:col-span-4">
@@ -180,42 +225,6 @@ export default function Home() {
                   onFindRoute={handleFindRoute}
                   userLocation={userLocation}
                 />
-              </div>
-              <div className="flex-1 space-y-4 p-4">
-                <AnimatePresence>
-                  {monuments.map((monument, index) => {
-                    const placeholder = placeholderImages.find(
-                      (p) => p.id === monument.imageId
-                    );
-                    return (
-                      <motion.div
-                        key={monument.id}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.5, delay: index * 0.1 }}
-                      >
-                        <MonumentCard
-                          monument={monument}
-                          imageUrl={placeholder?.imageUrl || ""}
-                          imageHint={placeholder?.imageHint || ""}
-                          isHighlighted={selectedMonumentId === monument.id}
-                          onSelect={() =>
-                            setSelectedMonumentId(
-                              selectedMonumentId === monument.id
-                                ? null
-                                : monument.id
-                            )
-                          }
-                          isSpeaking={
-                            isSpeaking && speakingMonumentId === monument.id
-                          }
-                          onNarrate={() => handleNarrate(monument)}
-                        />
-                      </motion.div>
-                    );
-                  })}
-                </AnimatePresence>
               </div>
             </div>
             <div className="relative hidden h-full md:col-span-7 md:block lg:col-span-8">
