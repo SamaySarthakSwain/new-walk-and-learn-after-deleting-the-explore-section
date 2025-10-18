@@ -177,6 +177,7 @@ export default function Home() {
           <Carousel
             opts={{
               align: "start",
+              loop: true,
             }}
             className="w-full"
           >
@@ -210,8 +211,8 @@ export default function Home() {
                 );
               })}
             </CarouselContent>
-            <CarouselPrevious className="hidden md:flex" />
-            <CarouselNext className="hidden md:flex" />
+            <CarouselPrevious />
+            <CarouselNext />
           </Carousel>
         </div>
 
