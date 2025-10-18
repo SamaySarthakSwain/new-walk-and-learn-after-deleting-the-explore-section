@@ -38,9 +38,9 @@ export default function MonumentCard({
   return (
     <Card
       className={cn(
-        "overflow-hidden transition-all duration-300 ease-in-out cursor-pointer hover:shadow-xl",
+        "flex flex-col h-full overflow-hidden transition-all duration-300 ease-in-out cursor-pointer hover:shadow-xl",
         isHighlighted
-          ? "ring-2 ring-primary ring-offset-2 ring-offset-background"
+          ? "ring-2 ring-primary ring-offset-2 ring-offset-background scale-105"
           : "shadow-md"
       )}
       onClick={onSelect}
@@ -62,10 +62,10 @@ export default function MonumentCard({
           <Badge variant="secondary" className="mt-1">{monument.city}</Badge>
         </div>
       </div>
-      <CardContent className="p-4 pt-2">
+      <CardContent className="p-4 pt-2 flex-grow">
         <CardDescription>{monument.description}</CardDescription>
       </CardContent>
-      <CardFooter className="p-4 pt-0">
+      <CardFooter className="p-4 pt-0 mt-auto">
         <Button
           variant="outline"
           size="sm"
