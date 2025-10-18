@@ -14,9 +14,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { MapPin } from "lucide-react";
+import type { HiddenGem } from "@/lib/hidden-gems";
 
 type Props = {
-  monuments: Monument[];
+  monuments: (Monument | HiddenGem)[];
   userLocation: google.maps.LatLngLiteral | null;
   onFindRoute: (
     start: google.maps.LatLngLiteral,

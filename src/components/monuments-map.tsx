@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import { Map, AdvancedMarker, useMap } from "@vis.gl/react-google-maps";
 import type { Monument } from "@/lib/monuments";
 import { Landmark } from "lucide-react";
+import { HiddenGem } from "@/lib/hidden-gems";
 
 type Props = {
-  monuments: Monument[];
+  monuments: (Monument | HiddenGem)[];
   userLocation: google.maps.LatLngLiteral | null;
   selectedMonumentId: string | null;
   onMarkerClick: (id: string) => void;
@@ -80,7 +81,7 @@ export default function MonumentsMap({
   return (
     <Map
       defaultCenter={center}
-      defaultZoom={9}
+      defaultZoom={7}
       mapId="odisha_explorer_map"
       gestureHandling={"greedy"}
       disableDefaultUI={true}

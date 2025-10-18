@@ -3,9 +3,10 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Loader2, User, Landmark, Volume2, Square } from "lucide-react";
+import { Loader2, User, Landmark, Volume2, Square, Compass } from "lucide-react";
 
 import { monuments, type Monument } from "@/lib/monuments";
+import { hiddenGems, type HiddenGem } from "@/lib/hidden-gems";
 import placeholderImagesData from "@/lib/placeholder-images.json";
 import MapProvider from "@/components/map-provider";
 import MonumentsMap from "@/components/monuments-map";
@@ -46,6 +47,7 @@ export default function Home() {
   );
 
   const { placeholderImages } = placeholderImagesData;
+  const allMonuments = [...monuments, ...hiddenGems];
 
   useEffect(() => {
     try {
@@ -88,10 +90,10 @@ export default function Home() {
     start: google.maps.LatLngLiteral,
     destinationId: string
   ) => {
-    const destinationMonument = monuments.find((m) => m.id === destinationId);
+    const destinationMonument = allMonuments.find((m) => m.id === destinationId);
     if (!destinationMonument) return;
 
-    const waypoints = monuments
+    const waypoints = allMonuments
       .filter((m) => m.id !== destinationId)
       .map((m) => ({
         location: m.coordinates,
@@ -106,7 +108,7 @@ export default function Home() {
     setSelectedMonumentId(destinationId);
   };
 
-  const handleNarrate = (monument: Monument) => {
+  const handleNarrate = (monument: Monument | HiddenGem) => {
     if (typeof window.speechSynthesis === "undefined") {
       alert("Text-to-speech is not supported in your browser.");
       return;
@@ -211,8 +213,8 @@ export default function Home() {
                 );
               })}
             </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
+            <CarouselPrevious className="absolute left-[-10px] top-1/2 -translate-y-1/2" />
+            <CarouselNext className="absolute right-[-10px] top-1/2 -translate-y-1/2" />
           </Carousel>
         </div>
 
@@ -221,7 +223,7 @@ export default function Home() {
             <div className="flex h-full flex-col overflow-y-auto md:col-span-5 lg:col-span-4">
               <div className="p-4">
                 <RouteFinder
-                  monuments={monuments}
+                  monuments={allMonuments}
                   onFindRoute={handleFindRoute}
                   userLocation={userLocation}
                 />
@@ -229,7 +231,7 @@ export default function Home() {
             </div>
             <div className="relative hidden h-full md:col-span-7 md:block lg:col-span-8">
               <MonumentsMap
-                monuments={monuments}
+                monuments={allMonuments}
                 userLocation={userLocation}
                 selectedMonumentId={selectedMonumentId}
                 onMarkerClick={(id) => setSelectedMonumentId(id)}
@@ -238,6 +240,53 @@ export default function Home() {
             </div>
           </div>
         </main>
+        
+        <div className="border-t bg-background/50 p-4">
+           <h2 className="font-headline text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
+            <Compass className="h-7 w-7 text-primary"/>
+            Lets Explore the hidden gems
+          </h2>
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent>
+              {hiddenGems.map((gem) => {
+                const placeholder = placeholderImages.find(
+                  (p) => p.id === gem.imageId
+                );
+                return (
+                  <CarouselItem key={gem.id} className="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5">
+                    <div className="p-1 h-full">
+                      <MonumentCard
+                        monument={gem}
+                        imageUrl={placeholder?.imageUrl || ""}
+                        imageHint={placeholder?.imageHint || ""}
+                        isHighlighted={selectedMonumentId === gem.id}
+                        onSelect={() =>
+                          setSelectedMonumentId(
+                            selectedMonumentId === gem.id
+                              ? null
+                              : gem.id
+                          )
+                        }
+                        isSpeaking={
+                          isSpeaking && speakingMonumentId === gem.id
+                        }
+                        onNarrate={() => handleNarrate(gem)}
+                      />
+                    </div>
+                  </CarouselItem>
+                );
+              })}
+            </CarouselContent>
+            <CarouselPrevious className="absolute left-[-10px] top-1/2 -translate-y-1/2" />
+            <CarouselNext className="absolute right-[-10px] top-1/2 -translate-y-1/2" />
+          </Carousel>
+        </div>
       </div>
     </MapProvider>
   );

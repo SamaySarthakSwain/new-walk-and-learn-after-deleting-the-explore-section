@@ -15,9 +15,10 @@ import {
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { cn } from "@/lib/utils";
+import type { HiddenGem } from "@/lib/hidden-gems";
 
 type Props = {
-  monument: Monument;
+  monument: Monument | HiddenGem;
   imageUrl: string;
   imageHint: string;
   isHighlighted: boolean;
@@ -40,7 +41,7 @@ export default function MonumentCard({
       className={cn(
         "flex flex-col h-full overflow-hidden transition-all duration-300 ease-in-out cursor-pointer hover:shadow-xl",
         isHighlighted
-          ? "ring-2 ring-primary ring-offset-2 ring-offset-background scale-105"
+          ? "ring-4 ring-primary ring-offset-2 ring-offset-background scale-105"
           : "shadow-md"
       )}
       onClick={onSelect}

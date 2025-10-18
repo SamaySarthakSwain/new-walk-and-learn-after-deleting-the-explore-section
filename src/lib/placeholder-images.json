@@ -29,6 +29,36 @@
       "description": "Ancient carvings at Udayagiri and Khandagiri Caves",
       "imageUrl": "https://images.unsplash.com/photo-1675545028580-64bf9f372266?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjYXZlcyUyMGFuY2llbnR8ZW58MHx8fHwxNzYwODMwNTM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "caves ancient"
+    },
+    {
+      "id": "harishankar_temple",
+      "description": "Harishankar Temple amidst hills",
+      "imageUrl": "https://images.unsplash.com/photo-1668770110128-a66cc386732e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0ZW1wbGUlMjBoaWxsc3xlbnwwfHx8fDE3NjA4MzE2NTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "temple hills"
+    },
+    {
+      "id": "nrusinghanath_temple",
+      "description": "Nrusinghanath Temple with waterfall",
+      "imageUrl": "https://images.unsplash.com/photo-1738541033342-808b99b881ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0ZW1wbGUlMjB3YXRlcmZhbGx8ZW58MHx8fHwxNzYwODMxNjU4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "temple waterfall"
+    },
+    {
+      "id": "chandipur_beach",
+      "description": "Chandipur Beach at low tide",
+      "imageUrl": "https://images.unsplash.com/photo-1652977747049-dbce279016b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxiZWFjaCUyMHRpZGV8ZW58MHx8fHwxNzYwODMxNjU4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "beach tide"
+    },
+    {
+      "id": "saptasajya_scenery",
+      "description": "Lush green hills of Saptasajya",
+      "imageUrl": "https://images.unsplash.com/photo-1656167039530-a3b5f34b61c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxoaWxscyUyMGZvcmVzdHxlbnwwfHx8fDE3NjA4MzE2NTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hills forest"
+    },
+    {
+      "id": "debrigarh_wildlife",
+      "description": "Wildlife at Debrigarh Sanctuary",
+      "imageUrl": "https://images.unsplash.com/photo-1674804956018-761d42e48d75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3aWxkbGlmZSUyMHNhbmN0dWFyeXxlbnwwfHx8fDE3NjA4MzE2NTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wildlife sanctuary"
     }
   ]
 }
