@@ -21,6 +21,8 @@ type RouteRequest = {
   waypoints: google.maps.DirectionsWaypoint[];
 };
 
+const NIST_LOCATION = { lat: 19.2238, lng: 84.8058 }; // NIST University, Berhampur
+
 export default function MapsPage() {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
@@ -61,13 +63,13 @@ export default function MapsPage() {
         },
         (error) => {
           console.error("Error getting user location:", error);
-          // Default to Bhubaneswar if geolocation fails/is denied
-          setUserLocation({ lat: 20.2961, lng: 85.8245 });
+          // Default to NIST University if geolocation fails/is denied
+          setUserLocation(NIST_LOCATION);
         }
       );
     } else {
-      // Default to Bhubaneswar if geolocation is not supported
-      setUserLocation({ lat: 20.2961, lng: 85.8245 });
+      // Default to NIST University if geolocation is not supported
+      setUserLocation(NIST_LOCATION);
     }
   }, []);
 

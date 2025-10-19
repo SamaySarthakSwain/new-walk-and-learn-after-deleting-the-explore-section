@@ -77,12 +77,12 @@ export default function MonumentsMap({
   onMarkerClick,
   route,
 }: Props) {
-  const center = { lat: 20.2961, lng: 85.8245 }; // Bhubaneswar center
+  const center = { lat: 19.2238, lng: 84.8058 }; // NIST University, Berhampur
 
   return (
     <Map
       defaultCenter={center}
-      defaultZoom={7}
+      defaultZoom={9}
       mapId="odisha_explorer_map"
       gestureHandling={"greedy"}
       disableDefaultUI={true}
