@@ -6,6 +6,7 @@ import { Loader2 } from "lucide-react";
 
 import { monuments, type Monument } from "@/lib/monuments";
 import { hiddenGems, type HiddenGem } from "@/lib/hidden-gems";
+import { nearbyGems, type NearbyGem } from "@/lib/nearby-gems";
 import MapProvider from "@/components/map-provider";
 import MonumentsMap from "@/components/monuments-map";
 import RouteFinder from "@/components/route-finder";
@@ -31,7 +32,7 @@ export default function MapsPage() {
   );
   const [route, setRoute] = useState<RouteRequest | null>(null);
 
-  const allMonuments = [...monuments, ...hiddenGems];
+  const allMonuments = [...monuments, ...hiddenGems, ...nearbyGems];
 
   useEffect(() => {
     try {

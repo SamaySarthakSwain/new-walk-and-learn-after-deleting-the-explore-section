@@ -15,9 +15,10 @@ import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { MapPin } from "lucide-react";
 import type { HiddenGem } from "@/lib/hidden-gems";
+import type { NearbyGem } from "@/lib/nearby-gems";
 
 type Props = {
-  monuments: (Monument | HiddenGem)[];
+  monuments: (Monument | HiddenGem | NearbyGem)[];
   userLocation: google.maps.LatLngLiteral | null;
   onFindRoute: (
     start: google.maps.LatLngLiteral,

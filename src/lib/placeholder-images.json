@@ -59,6 +59,30 @@
       "description": "Wildlife at Debrigarh Sanctuary",
       "imageUrl": "https://images.unsplash.com/photo-1674804956018-761d42e48d75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3aWxkbGlmZSUyMHNhbmN0dWFyeXxlbnwwfHx8fDE3NjA4MzE2NTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wildlife sanctuary"
+    },
+    {
+      "id": "atri_hot_spring",
+      "description": "Steam rising from a natural hot spring",
+      "imageUrl": "https://images.unsplash.com/photo-1624517607060-b0bfafdb19a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxob3QlMjBzcHJpbmd8ZW58MHx8fHwxNzYwODEzMDExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hot spring"
+    },
+    {
+      "id": "barunei_hills",
+      "description": "A panoramic view from Barunei Hills",
+      "imageUrl": "https://images.unsplash.com/photo-1657127107326-d87808d030d4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxoaWxsJTIwdmlld3xlbnwwfHx8fDE3NjA4MzIxMjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hill view"
+    },
+    {
+      "id": "shishupalgarh_fort",
+      "description": "The ancient ruins of Shishupalgarh fort",
+      "imageUrl": "https://images.unsplash.com/photo-1717518215340-0d1184c493fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhbmNpZW50JTIwcnVpbnN8ZW58MHx8fHwxNzYwNzMzNzY1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ancient ruins"
+    },
+    {
+      "id": "deras_dam",
+      "description": "The serene Deras Dam surrounded by forest",
+      "imageUrl": "https://images.unsplash.com/photo-1723572056952-fb337ab928fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkYW0lMjBmb3Jlc3R8ZW58MHx8fHwxNzYwODMyMTI4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dam forest"
     }
   ]
 }

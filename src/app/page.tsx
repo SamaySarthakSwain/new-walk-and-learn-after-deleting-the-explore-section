@@ -2,10 +2,11 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, Landmark, Compass } from "lucide-react";
+import { Loader2, Landmark, Compass, Pin } from "lucide-react";
 
 import { monuments, type Monument } from "@/lib/monuments";
 import { hiddenGems, type HiddenGem } from "@/lib/hidden-gems";
+import { nearbyGems, type NearbyGem } from "@/lib/nearby-gems";
 import placeholderImagesData from "@/lib/placeholder-images.json";
 import MonumentCard from "@/components/monument-card";
 import {
@@ -50,7 +51,7 @@ export default function Home() {
     }
   }, [router]);
 
-  const handleNarrate = (monument: Monument | HiddenGem) => {
+  const handleNarrate = (monument: Monument | HiddenGem | NearbyGem) => {
     if (typeof window.speechSynthesis === "undefined") {
       alert("Text-to-speech is not supported in your browser.");
       return;
@@ -162,6 +163,53 @@ export default function Home() {
           >
             <CarouselContent>
               {hiddenGems.map((gem) => {
+                const placeholder = placeholderImages.find(
+                  (p) => p.id === gem.imageId
+                );
+                return (
+                  <CarouselItem key={gem.id} className="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5">
+                    <div className="p-1 h-full">
+                      <MonumentCard
+                        monument={gem}
+                        imageUrl={placeholder?.imageUrl || ""}
+                        imageHint={placeholder?.imageHint || ""}
+                        isHighlighted={selectedMonumentId === gem.id}
+                        onSelect={() =>
+                          setSelectedMonumentId(
+                            selectedMonumentId === gem.id
+                              ? null
+                              : gem.id
+                          )
+                        }
+isSpeaking={
+                          isSpeaking && speakingMonumentId === gem.id
+                        }
+                        onNarrate={() => handleNarrate(gem)}
+                      />
+                    </div>
+                  </CarouselItem>
+                );
+              })}
+            </CarouselContent>
+            <CarouselPrevious className="absolute left-[-10px] top-1/2 -translate-y-1/2" />
+            <CarouselNext className="absolute right-[-10px] top-1/2 -translate-y-1/2" />
+          </Carousel>
+        </div>
+
+        <div className="border-t bg-background/50 p-4 mt-8">
+           <h2 className="font-headline text-2xl font-bold text-foreground mb-4 flex items-center gap-2">
+            <Pin className="h-7 w-7 text-primary"/>
+            Lets discover the nearby gems
+          </h2>
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent>
+              {nearbyGems.map((gem) => {
                 const placeholder = placeholderImages.find(
                   (p) => p.id === gem.imageId
                 );

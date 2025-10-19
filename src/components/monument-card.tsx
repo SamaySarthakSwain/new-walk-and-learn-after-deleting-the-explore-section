@@ -16,9 +16,10 @@ import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { cn } from "@/lib/utils";
 import type { HiddenGem } from "@/lib/hidden-gems";
+import type { NearbyGem } from "@/lib/nearby-gems";
 
 type Props = {
-  monument: Monument | HiddenGem;
+  monument: Monument | HiddenGem | NearbyGem;
   imageUrl: string;
   imageHint: string;
   isHighlighted: boolean;

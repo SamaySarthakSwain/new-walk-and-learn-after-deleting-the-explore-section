@@ -5,9 +5,10 @@ import { Map, AdvancedMarker, useMap } from "@vis.gl/react-google-maps";
 import type { Monument } from "@/lib/monuments";
 import { Landmark } from "lucide-react";
 import { HiddenGem } from "@/lib/hidden-gems";
+import type { NearbyGem } from "@/lib/nearby-gems";
 
 type Props = {
-  monuments: (Monument | HiddenGem)[];
+  monuments: (Monument | HiddenGem | NearbyGem)[];
   userLocation: google.maps.LatLngLiteral | null;
   selectedMonumentId: string | null;
   onMarkerClick: (id: string) => void;
