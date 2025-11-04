@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { Monument } from "@/lib/monuments";
 import { Button } from "./ui/button";
 import {
@@ -32,13 +32,24 @@ export default function RouteFinder({
   onFindRoute,
 }: Props) {
   const [destination, setDestination] = useState<string>("");
+  const [startPointOption, setStartPointOption] = useState<string>("my-location");
   const [startPoint, setStartPoint] = useState<string>("");
+  const [customStartPoint, setCustomStartPoint] = useState("");
 
-  const handleUseMyLocation = () => {
-    if (userLocation) {
+  useEffect(() => {
+    if (userLocation && startPointOption === "my-location") {
       setStartPoint(`${userLocation.lat.toFixed(6)}, ${userLocation.lng.toFixed(6)}`);
+    } else if (startPointOption.startsWith('monument-')) {
+        const monumentId = startPointOption.replace('monument-', '');
+        const monument = monuments.find(m => m.id === monumentId);
+        if (monument) {
+            setStartPoint(`${monument.coordinates.lat}, ${monument.coordinates.lng}`);
+        }
+    } else if (startPointOption === 'custom') {
+        setStartPoint(customStartPoint);
     }
-  };
+  }, [startPointOption, userLocation, monuments, customStartPoint]);
+
 
   const handleFindRoute = () => {
     if (!destination || !startPoint) return;
@@ -63,17 +74,29 @@ export default function RouteFinder({
       <CardContent className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="start-point">Starting Point</Label>
-          <div className="flex gap-2">
-            <Input
-              id="start-point"
+          <Select value={startPointOption} onValueChange={setStartPointOption}>
+            <SelectTrigger id="start-point">
+              <SelectValue placeholder="Select a starting point" />
+            </SelectTrigger>
+            <SelectContent>
+                <SelectItem value="my-location" disabled={!userLocation}>My Location</SelectItem>
+                {monuments.filter(m => m.city).map((monument) => (
+                    <SelectItem key={monument.id} value={`monument-${monument.id}`}>
+                    {monument.name}
+                    </SelectItem>
+                ))}
+                <SelectItem value="custom">Custom Coordinates</SelectItem>
+            </SelectContent>
+          </Select>
+          {startPointOption === 'custom' && (
+             <Input
+              id="custom-start-point"
               placeholder="e.g., 20.2961, 85.8245"
-              value={startPoint}
-              onChange={(e) => setStartPoint(e.target.value)}
+              value={customStartPoint}
+              onChange={(e) => setCustomStartPoint(e.target.value)}
+              className="mt-2"
             />
-            <Button variant="outline" size="sm" onClick={handleUseMyLocation} disabled={!userLocation}>
-              My Location
-            </Button>
-          </div>
+          )}
         </div>
         <div className="space-y-2">
           <Label htmlFor="destination">Destination Monument</Label>
