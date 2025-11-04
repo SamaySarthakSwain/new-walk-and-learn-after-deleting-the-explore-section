@@ -77,7 +77,7 @@ export default function MonumentsMap({
   onMarkerClick,
   route,
 }: Props) {
-  const center = { lat: 19.2238, lng: 84.8058 }; // NIST University, Berhampur
+  const center = { lat: 19.3142, lng: 84.7941 }; // Berhampur
 
   return (
     <Map

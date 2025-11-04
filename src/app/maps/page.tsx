@@ -21,6 +21,7 @@ type RouteRequest = {
   waypoints: google.maps.DirectionsWaypoint[];
 };
 
+const BERHAMPUR_LOCATION = { lat: 19.3142, lng: 84.7941 }; // Berhampur
 const NIST_LOCATION = { lat: 19.2238, lng: 84.8058 }; // NIST University, Berhampur
 
 export default function MapsPage() {
@@ -28,7 +29,7 @@ export default function MapsPage() {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [userLocation, setUserLocation] =
-    useState<google.maps.LatLngLiteral | null>(null);
+    useState<google.maps.LatLngLiteral | null>(BERHAMPUR_LOCATION);
   const [selectedMonumentId, setSelectedMonumentId] = useState<string | null>(
     null
   );
@@ -51,27 +52,6 @@ export default function MapsPage() {
       setLoading(false);
     }
   }, [router]);
-
-  useEffect(() => {
-    if ("geolocation" in navigator) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          setUserLocation({
-            lat: position.coords.latitude,
-            lng: position.coords.longitude,
-          });
-        },
-        (error) => {
-          console.error("Error getting user location:", error);
-          // Default to NIST University if geolocation fails/is denied
-          setUserLocation(NIST_LOCATION);
-        }
-      );
-    } else {
-      // Default to NIST University if geolocation is not supported
-      setUserLocation(NIST_LOCATION);
-    }
-  }, []);
 
   const handleFindRoute = (
     start: google.maps.LatLngLiteral,
