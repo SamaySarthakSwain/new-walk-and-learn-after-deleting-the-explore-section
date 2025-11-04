@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Landmark, Home, Map, Compass, User } from "lucide-react";
+import { Landmark, Home, Map, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
 
@@ -13,7 +13,6 @@ type User = {
 const navLinks = [
   { href: "/", label: "Home", icon: Home },
   { href: "/maps", label: "Maps", icon: Map },
-  { href: "/explore", label: "Explore", icon: Compass },
 ];
 
 export default function Header() {
